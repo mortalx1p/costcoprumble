@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Costco Rumble — Earn up to $750 in Costco Credit</title>
+<meta property="og:title" content="Costco Rumble — Earn up to $750 in Costco Credit"/>
+<meta property="og:description" content="Complete 4-5 partnered deals and earn Costco credits you can use on any product at checkout."/>
+<meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:oklch(0.52 0.22 28);
+  --primary-dark:oklch(0.42 0.22 28);
+  --primary-glow:oklch(0.72 0.18 28 / 0.35);
+  --secondary:oklch(0.32 0.13 260);
+  --accent-bg:oklch(0.96 0.03 28);
+  --bg:oklch(0.97 0 0);
+  --fg:oklch(0.14 0.05 260);
+  --muted:oklch(0.55 0.01 260);
+  --muted-bg:oklch(0.93 0.005 260);
+  --border:oklch(0.89 0.01 260);
+  --white:#ffffff;
+}
+body{
+  background:var(--bg);
+  font-family:'Inter',sans-serif;
+  color:var(--fg);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+.page{
+  width:100%;
+  max-width:420px;
+  background:var(--bg);
+  min-height:100vh;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 var(--primary-glow)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes borderPulse{0%,100%{border-color:var(--primary)}50%{border-color:oklch(0.72 0.18 28)}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.16s}
+.reveal-delay-3{transition-delay:.24s}
+.reveal-delay-4{transition-delay:.32s}
+
+/* LOGO HEADER */
+.logo-header{
+  background:var(--white);
+  text-align:center;
+  padding:20px 16px 13px;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 12px rgba(0,0,0,.06);
+  animation:slideDown .55s cubic-bezier(.22,1,.36,1) both;
+  overflow:hidden;
+}
+.logo-word{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(18px, 7vw, 26px);
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1;
+  white-space:nowrap;
+}
+.logo-cost{color:var(--primary)}
+.logo-rumble{color:var(--secondary)}
+.logo-sub{
+  font-size:10px;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:3.5px;
+  text-transform:uppercase;
+  margin-top:5px;
+}
+
+/* HERO */
+.hero{
+  background:var(--accent-bg);
+  padding:38px 24px 38px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-70px;right:-50px;
+  width:200px;height:200px;border-radius:50%;
+  background:oklch(0.88 0.06 28 / 0.45);pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-80px;left:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:oklch(0.90 0.04 28 / 0.3);pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:999px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;
+  margin-bottom:20px;
+  animation:fadeUp .5s .05s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--primary);display:inline-block;
+  animation:pulse-ring 2s infinite;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:27px;font-weight:800;line-height:1.22;
+  color:var(--fg);margin-bottom:14px;
+  position:relative;z-index:1;
+  animation:fadeUp .5s .12s cubic-bezier(.22,1,.36,1) both;
+}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p{
+  font-size:14px;font-weight:400;
+  color:var(--muted);line-height:1.68;margin-bottom:26px;
+  position:relative;z-index:1;
+  animation:fadeUp .5s .18s cubic-bezier(.22,1,.36,1) both;
+}
+.cta-wrap{animation:fadeUp .5s .24s cubic-bezier(.22,1,.36,1) both;position:relative;z-index:1}
+.cta-btn{
+  display:block;width:100%;
+  background:var(--primary);color:var(--white);
+  text-decoration:none;font-family:'Inter',sans-serif;
+  font-size:16px;font-weight:800;padding:16px 20px;
+  border-radius:999px;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
+  letter-spacing:.2px;
+  box-shadow:0 4px 22px var(--primary-glow);
+}
+.cta-btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 10px 30px var(--primary-glow)}
+.cta-btn:active{transform:scale(0.98)}
+.cta-note{font-size:12px;font-weight:500;color:var(--muted);margin-top:12px}
+
+/* STATS ROW */
+.stats-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:1px;background:var(--border);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stat-cell{background:var(--white);text-align:center;padding:18px 8px}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  color:var(--primary);display:block;line-height:1;
+}
+.stat-label{font-size:10px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:.3px}
+
+/* EARN BANNER */
+.earn-banner{
+  margin:20px 16px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:18px;padding:26px 20px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.earn-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg, var(--accent-bg) 0%, transparent 55%);
+  pointer-events:none;
+}
+.earn-amount{
+  font-family:'Syne',sans-serif;font-size:52px;font-weight:800;
+  display:block;line-height:1;
+  background:linear-gradient(90deg, var(--primary), oklch(0.65 0.22 28), var(--primary));
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 3s linear infinite;
+}
+.earn-banner h2{
+  font-size:15px;font-weight:700;color:var(--fg);
+  margin-top:9px;line-height:1.4;position:relative;z-index:1;
+}
+.earn-banner p{font-size:13px;color:var(--muted);margin-top:5px;position:relative;z-index:1}
+
+/* HOW IT WORKS */
+.section{padding:24px 16px 8px}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;
+  color:var(--fg);text-align:center;margin-bottom:18px;
+}
+.step-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:18px 16px;margin-bottom:10px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
+}
+.step-card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.07)}
+.step-num{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--primary);color:var(--white);
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 3px 12px var(--primary-glow);
+}
+.step-card:nth-child(2) .step-num{animation:float 3s .2s ease-in-out infinite}
+.step-card:nth-child(3) .step-num{animation:float 3s .5s ease-in-out infinite}
+.step-card:nth-child(4) .step-num{animation:float 3s .8s ease-in-out infinite}
+.step-body h3{font-size:14px;font-weight:700;color:var(--fg);margin-bottom:4px}
+.step-body p{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* MID CTA */
+.mid-cta{padding:8px 16px 26px;text-align:center}
+
+/* CREDIT LADDER */
+.ladder-section{padding:0 16px 26px}
+.ladder-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);text-align:center;margin-bottom:6px}
+.ladder-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;line-height:1.55}
+.ladder-row{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:15px 16px;margin-bottom:8px;
+  display:flex;align-items:center;gap:12px;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
+}
+.ladder-row:hover{transform:translateX(4px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.ladder-row.tier4{border-color:var(--secondary);background:oklch(0.965 0.01 260)}
+.ladder-row.tier5{border-color:var(--primary);background:var(--accent-bg);animation:borderPulse 2.5s ease-in-out infinite}
+.tier-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--muted-bg);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:15px;font-weight:700;color:var(--muted);
+}
+.tier-icon.check{background:oklch(0.93 0.04 145);color:oklch(0.38 0.14 145)}
+.tier-icon.award{
+  background:var(--primary);color:var(--white);
+  box-shadow:0 3px 12px var(--primary-glow);
+  animation:float 2.5s ease-in-out infinite;
+}
+.tier-body{flex:1}
+.tier-body strong{font-size:14px;font-weight:700;color:var(--fg);display:block}
+.tier-body span{font-size:12px;color:var(--muted)}
+.tier-price{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--primary);white-space:nowrap}
+
+/* COMMITMENT */
+.commitment{padding:0 16px 26px}
+.commit-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.commit-block{padding:20px 18px}
+.commit-block+.commit-block{border-top:1px solid var(--border)}
+.commit-icon{font-size:24px;margin-bottom:10px;display:block}
+.commit-block h3{font-size:15px;font-weight:700;color:var(--fg);margin-bottom:8px}
+.commit-block p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* FAQ */
+.faq{padding:0 16px 26px}
+.faq-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--fg);text-align:center;margin-bottom:18px}
+.faq-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:14px;padding:18px 16px;margin-bottom:10px;
+  cursor:pointer;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
+}
+.faq-card:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.faq-q{
+  font-size:14px;font-weight:700;color:var(--fg);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.faq-arrow{
+  color:var(--primary);font-size:18px;flex-shrink:0;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+  display:inline-block;
+}
+.faq-card.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{
+  font-size:13px;color:var(--muted);line-height:1.65;
+  max-height:0;overflow:hidden;
+  transition:max-height .35s cubic-bezier(.22,1,.36,1), margin-top .3s;
+}
+.faq-card.open .faq-a{max-height:200px;margin-top:10px}
+
+/* FOOTER */
+.footer-cta{padding:0 16px 26px;text-align:center}
+footer{border-top:1px solid var(--border);padding:18px 16px;text-align:center}
+footer p{font-size:12px;font-weight:500;color:var(--muted)}
+
+@media(min-width:420px){
+  .page{box-shadow:0 0 60px rgba(0,0,0,.08)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- LOGO -->
+  <header class="logo-header">
+    <div class="logo-word">
+      <span class="logo-cost">COSTCO</span>&thinsp;<span class="logo-rumble">RUMBLE</span>
+    </div>
+    <div class="logo-sub">Member Rewards Program</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Limited Time Offer</div>
+    <h1>Complete 4–5 Deals &amp;<br/><em>Earn Costco Credits</em></h1>
+    <p>Complete partnered deals and earn Costco credits you can use on any product at checkout — no commitment needed.</p>
+    <div class="cta-wrap">
+      <a href="https://giftclick.org/aff_c?offer_id=1323https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cosaff_id=38845https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cossource=cosc" class="cta-btn">Start Earning Credit →</a>
+      <p class="cta-note">Quick &amp; Easy &bull; Use credits on any Costco product</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row reveal">
+    <div class="stat-cell">
+      <span class="stat-num">$750</span>
+      <div class="stat-label">Max Credit</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">12K+</span>
+      <div class="stat-label">Members</div>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">5 ★</span>
+      <div class="stat-label">Rated</div>
+    </div>
+  </div>
+
+  <!-- EARN BANNER -->
+  <div class="earn-banner reveal">
+    <span class="earn-amount">$750</span>
+    <h2>Earn up to $750 in Costco Credit</h2>
+    <p>Use your credits on any product at checkout</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <h2 class="section-title reveal">How it works</h2>
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Discover Deals</h3>
+        <p>Browse and select from 4-5 available partnered deals tailored for you</p>
+      </div>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Complete Deals</h3>
+        <p>Complete your selected deals and provide honest feedback</p>
+      </div>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Earn Credits</h3>
+        <p>Get Costco credits added automatically to use on any product</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MID CTA -->
+  <div class="mid-cta reveal">
+    <a href="https://giftclick.org/aff_c?offer_id=1323https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cosaff_id=38845https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cossource=cosc" class="cta-btn">Start Earning Credit →</a>
+    <p class="cta-note">Join thousands of members already earning</p>
+  </div>
+
+  <!-- CREDIT LADDER -->
+  <section class="ladder-section">
+    <h2 class="ladder-title reveal">Progressive Credit</h2>
+    <p class="ladder-sub reveal">Earn more with every deal — credits stack up fast</p>
+    <div class="ladder-row reveal reveal-delay-1">
+      <div class="tier-icon check">✓</div>
+      <div class="tier-body"><strong>Complete 1 Deal</strong><span>Earn your first credit</span></div>
+      <div class="tier-price">$150</div>
+    </div>
+    <div class="ladder-row reveal reveal-delay-2">
+      <div class="tier-icon check">✓</div>
+      <div class="tier-body"><strong>Complete 2 Deals</strong><span>Double your earnings</span></div>
+      <div class="tier-price">$300</div>
+    </div>
+    <div class="ladder-row reveal reveal-delay-3">
+      <div class="tier-icon check">✓</div>
+      <div class="tier-body"><strong>Complete 3 Deals</strong><span>Keep earning more</span></div>
+      <div class="tier-price">$500</div>
+    </div>
+    <div class="ladder-row tier4 reveal reveal-delay-4">
+      <div class="tier-icon check">✓</div>
+      <div class="tier-body"><strong>Complete 4 Deals</strong><span>Use credits on any product</span></div>
+      <div class="tier-price">$650</div>
+    </div>
+    <div class="ladder-row tier5 reveal">
+      <div class="tier-icon award">★</div>
+      <div class="tier-body"><strong>Complete 5 Deals</strong><span>Bonus: Full $750 credit</span></div>
+      <div class="tier-price">$750</div>
+    </div>
+  </section>
+
+  <!-- COMMITMENT -->
+  <section class="commitment reveal">
+    <div class="commit-card">
+      <div class="commit-block">
+        <span class="commit-icon">🤝</span>
+        <h3>There's no commitment necessary</h3>
+        <p>Participation is completely optional and free. You choose which deals to complete at your own pace — no subscriptions, no hidden fees, no obligations.</p>
+      </div>
+      <div class="commit-block">
+        <span class="commit-icon">🛒</span>
+        <h3>Use credits on any product</h3>
+        <p>Your earned Costco credits apply toward any product in the Costco catalog at checkout — electronics, groceries, furniture, travel, and more.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="faq-title reveal">Frequently asked questions</h2>
+    <div class="faq-card reveal reveal-delay-1">
+      <div class="faq-q">Is there a cost to participate? <span class="faq-arrow">↓</span></div>
+      <div class="faq-a">No. Participation is completely free. There are no fees, no subscriptions, and no hidden charges to join or earn credits.</div>
+    </div>
+    <div class="faq-card reveal reveal-delay-2">
+      <div class="faq-q">How are partnered products selected? <span class="faq-arrow">↓</span></div>
+      <div class="faq-a">Deals are curated based on member preferences and interests. Available offers are refreshed weekly to ensure variety and relevance.</div>
+    </div>
+    <div class="faq-card reveal reveal-delay-3">
+      <div class="faq-q">Does Costco verify reviews? <span class="faq-arrow">↓</span></div>
+      <div class="faq-a">Yes. Only Verified Purchasers who have completed a deal are eligible to submit feedback, ensuring all reviews are authentic and trustworthy.</div>
+    </div>
+    <div class="faq-card reveal reveal-delay-4">
+      <div class="faq-q">How do I receive my credit? <span class="faq-arrow">↓</span></div>
+      <div class="faq-a">Credits are automatically added to your Costco account after each completed deal is verified. No manual redemption steps required.</div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="footer-cta reveal">
+    <a href="https://giftclick.org/aff_c?offer_id=1323https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cosaff_id=38845https://linkthem.net/aff_c?offer_id=3126&aff_id=38845&source=cossource=cosc" class="cta-btn">Start Earning Credit →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Costco Rumble. All rights reserved.</p>
+  </footer>
+
+</div>
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.faq-card').forEach(c => c.classList.remove('open'));
+    if(!isOpen) card.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
